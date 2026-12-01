@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2026/image_occ.html</loc>
-    <lastmod>2026-11-27T23:20:37.603Z</lastmod>
+    <lastmod>2026-12-01T19:47:04.958Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/aug_2025/philips_metrics.html</loc>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2026/tumor_board_updated.html</loc>
-    <lastmod>2026-11-27T23:20:37.587Z</lastmod>
+    <lastmod>2026-12-01T19:47:04.953Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2026/tumor_board_updated.html</loc>
@@ -78,7 +78,7 @@
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_aug_2026/tumor_board_updated.html</loc>
-    <lastmod>2026-10-21T14:41:43.265Z</lastmod>
+    <lastmod>2026-12-01T19:47:04.943Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_may_2026/whole_slide_imaging.html</loc>
@@ -114,7 +114,7 @@
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_may_2026/tumor_board_updated.html</loc>
-    <lastmod>2026-10-21T14:41:43.625Z</lastmod>
+    <lastmod>2026-12-01T19:47:04.944Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_feb_2026/tumor_board_updated.html</loc>
@@ -181,6 +181,10 @@
     <lastmod>2026-10-21T14:41:44.421Z</lastmod>
   </url>
   <url>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_feb_2025/demographic_clinical.html</loc>
+    <lastmod>2026-10-21T14:41:43.286Z</lastmod>
+  </url>
+  <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/dicom_data_dict/dicom_data_dictionary.html</loc>
     <lastmod>2026-10-21T14:41:43.727Z</lastmod>
   </url>
@@ -191,10 +195,6 @@
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2025/pdf_media.html</loc>
     <lastmod>2026-10-21T14:41:44.663Z</lastmod>
-  </url>
-  <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_aug_2026/external_death_records.html</loc>
-    <lastmod>2026-10-21T14:41:43.241Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/aug_2026/external_death_records.html</loc>
@@ -210,7 +210,7 @@
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2026/metrics_clinical.html</loc>
-    <lastmod>2026-11-27T23:21:02.693Z</lastmod>
+    <lastmod>2026-12-01T19:47:04.948Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2026/metrics_clinical.html</loc>
@@ -243,6 +243,10 @@
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/cap_forms_data_dict/clarity_tables.html</loc>
     <lastmod>2026-10-21T14:41:42.989Z</lastmod>
+  </url>
+  <url>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2026/philips_metrics.html</loc>
+    <lastmod>2026-12-01T19:47:04.961Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/philips_ispm_data_dict/specimen_data.html</loc>
@@ -449,32 +453,28 @@
     <lastmod>2026-10-21T14:41:42.990Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2026/philips_metrics.html</loc>
-    <lastmod>2026-11-27T23:20:37.583Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_aug_2026/released_datasets.html</loc>
+    <lastmod>2026-10-21T14:41:43.260Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_aug_2026/philips_metrics.html</loc>
-    <lastmod>2026-10-21T14:41:43.256Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_may_2026/released_datasets.html</loc>
+    <lastmod>2026-10-21T14:41:43.619Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_may_2026/philips_metrics.html</loc>
-    <lastmod>2026-10-21T14:41:43.616Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_feb_2025/released_datasets.html</loc>
+    <lastmod>2026-10-21T14:41:43.291Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_may_2025/released_datasets.html</loc>
-    <lastmod>2026-10-21T14:41:43.383Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_feb_2026/released_datasets.html</loc>
+    <lastmod>2026-10-21T14:41:43.369Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_feb_2026/philips_metrics.html</loc>
-    <lastmod>2026-10-21T14:41:43.368Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2025/released_datasets.html</loc>
+    <lastmod>2026-10-21T14:41:43.701Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_aug_2025/released_datasets.html</loc>
-    <lastmod>2026-10-21T14:41:43.005Z</lastmod>
-  </url>
-  <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2026/philips_metrics.html</loc>
-    <lastmod>2026-11-27T23:20:37.661Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2026/released_datasets.html</loc>
+    <lastmod>2026-11-27T23:20:37.663Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/aug_2026/philips_metrics.html</loc>
@@ -510,7 +510,7 @@
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/about.html</loc>
-    <lastmod>2026-11-27T23:20:44.150Z</lastmod>
+    <lastmod>2026-12-01T19:47:04.938Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/data_metrics.html</loc>
@@ -541,28 +541,24 @@
     <lastmod>2026-10-21T14:41:42.969Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2026/released_datasets.html</loc>
-    <lastmod>2026-11-27T23:20:37.663Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_aug_2025/released_datasets.html</loc>
+    <lastmod>2026-10-21T14:41:43.005Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2025/released_datasets.html</loc>
-    <lastmod>2026-10-21T14:41:43.701Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_feb_2026/philips_metrics.html</loc>
+    <lastmod>2026-10-21T14:41:43.368Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_feb_2026/released_datasets.html</loc>
-    <lastmod>2026-10-21T14:41:43.369Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_may_2025/released_datasets.html</loc>
+    <lastmod>2026-10-21T14:41:43.383Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_feb_2025/released_datasets.html</loc>
-    <lastmod>2026-10-21T14:41:43.291Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_may_2026/philips_metrics.html</loc>
+    <lastmod>2026-10-21T14:41:43.616Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_may_2026/released_datasets.html</loc>
-    <lastmod>2026-10-21T14:41:43.619Z</lastmod>
-  </url>
-  <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_aug_2026/released_datasets.html</loc>
-    <lastmod>2026-10-21T14:41:43.260Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_aug_2026/philips_metrics.html</loc>
+    <lastmod>2026-10-21T14:41:43.256Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2026/released_datasets.html</loc>
@@ -773,6 +769,10 @@
     <lastmod>2026-10-21T14:41:45.987Z</lastmod>
   </url>
   <url>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2026/philips_metrics.html</loc>
+    <lastmod>2026-12-01T19:47:04.951Z</lastmod>
+  </url>
+  <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/aug_2025/metrics_clinical.html</loc>
     <lastmod>2026-10-21T14:41:42.871Z</lastmod>
   </url>
@@ -794,7 +794,7 @@
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/data_evolution_overview.html</loc>
-    <lastmod>2026-11-27T23:20:44.151Z</lastmod>
+    <lastmod>2026-12-01T19:47:04.941Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/aug_2026/metrics_clinical.html</loc>
@@ -817,12 +817,8 @@
     <lastmod>2026-11-27T23:20:37.571Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2026/external_death_records.html</loc>
-    <lastmod>2026-11-27T23:20:37.603Z</lastmod>
-  </url>
-  <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2026/external_death_records.html</loc>
-    <lastmod>2026-11-27T23:20:37.577Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_aug_2026/external_death_records.html</loc>
+    <lastmod>2026-10-21T14:41:43.241Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/feb_2026/whole_slide_imaging.html</loc>
@@ -833,8 +829,12 @@
     <lastmod>2026-10-21T14:41:43.376Z</lastmod>
   </url>
   <url>
-    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_feb_2025/demographic_clinical.html</loc>
-    <lastmod>2026-10-21T14:41:43.286Z</lastmod>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2026/external_death_records.html</loc>
+    <lastmod>2026-12-01T19:47:04.956Z</lastmod>
+  </url>
+  <url>
+    <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2026/external_death_records.html</loc>
+    <lastmod>2026-12-01T19:47:04.945Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/aug_2026/episode_table.html</loc>
@@ -950,7 +950,7 @@
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2026/whole_slide_imaging.html</loc>
-    <lastmod>2026-11-27T23:20:37.589Z</lastmod>
+    <lastmod>2026-12-01T19:47:04.955Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2025/philips_metrics.html</loc>
@@ -962,7 +962,7 @@
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2026/image_occ.html</loc>
-    <lastmod>2026-11-27T23:20:37.578Z</lastmod>
+    <lastmod>2026-12-01T19:47:04.947Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/nov_2025/neural_frame.html</loc>
@@ -990,7 +990,7 @@
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2026/neural_frame.html</loc>
-    <lastmod>2026-11-27T23:20:37.581Z</lastmod>
+    <lastmod>2026-12-01T19:47:04.950Z</lastmod>
   </url>
   <url>
     <loc>https://susom.github.io/starr-oncology-data-lake-arpah/deid_nov_2025/data_coverage_trends.html</loc>
