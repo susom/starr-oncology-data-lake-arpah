@@ -577,7 +577,15 @@ pediatric_imaging <- fetch_data_from_sql_file(
   cohort_sql_file = "/workspaces/starr-oncology-data-lake-arpah/src/sql_std/common/brain_tumor/cohort_definition.sql"
 )
 if (is.null(pediatric_imaging)) stop("Unable to load pediatric brain tumor imaging counts.")
+
+ped_img_summary <- fetch_data_from_sql_file(
+  "/workspaces/starr-oncology-data-lake-arpah/src/sql_std_phi/omop/image_occ/feb26/image_occ_pediatric_brain_tumor_summary.sql",
+  yaml_file_path, release = "nov_2026",
+  cohort_sql_file = "/workspaces/starr-oncology-data-lake-arpah/src/sql_std/common/brain_tumor/cohort_definition.sql"
+)
 ```
+
+As of November 2026, **`r format(ped_img_summary$patients_with_images, big.mark = ",")`** of **`r format(ped_img_summary$cohort_patients, big.mark = ",")`** pediatric brain tumor patients (**`r ped_img_summary$percentage`%**) have imaging data, comprising **`r format(ped_img_summary$study_count, big.mark = ",")`** studies and **`r format(ped_img_summary$series_count, big.mark = ",")`** series in the image occurrence table.
 
 ```{r pediatric-modality-plot, message=FALSE, warning=FALSE}
 patient_bar_chart(filter(pediatric_imaging, dimension == "Modality", patient_count > 30), "data_source",

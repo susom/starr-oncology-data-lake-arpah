@@ -167,8 +167,60 @@ plot_ly(
   )
 ```
 
+### Death Data by Cohort
 
+The tables show how many patients in each cohort have a death record in the OMOP death table and in each external source. A patient can appear in more than one source, so the source rows do not sum to the combined total.
 
+```{r death_cohort_data, message=FALSE, warning=FALSE, include=FALSE}
+library(dplyr)
+library(DT)
+
+cohort_death_table <- function(res, cohort_label) {
+  tbl <- res %>%
+    mutate(n_unique_patients = scales::comma(n_unique_patients),
+           pct_of_cohort = paste0(pct_of_cohort, "%")) %>%
+    select("Death Source" = death_source,
+           "Unique Patients" = n_unique_patients,
+           "% of Cohort" = pct_of_cohort)
+  datatable(
+    tbl,
+    caption = paste0(cohort_label, ": Unique Patients by Death Source (November 2026)"),
+    options = list(dom = 't', ordering = FALSE, pageLength = 10),
+    rownames = FALSE
+  )
+}
+
+thoracic_death_res <- fetch_data_from_sql_file(
+  "/workspaces/starr-oncology-data-lake-arpah/src/sql_std/omop/ext_death/thoracic_death_source_counts.sql",
+  yaml_file_path,
+  release = "nov_2026"
+)
+brain_death_res <- fetch_data_from_sql_file(
+  "/workspaces/starr-oncology-data-lake-arpah/src/sql_std/omop/ext_death/brain_tumor_death_source_counts.sql",
+  yaml_file_path,
+  release = "nov_2026"
+)
+```
+
+::: {.panel-tabset}
+
+## Thoracic Cancer
+
+Thoracic cancer patients are identified from NeuralFrame diagnoses with a primary site of lung, bronchus, or thymus.
+
+```{r death_thoracic_table, message=FALSE, warning=FALSE}
+cohort_death_table(thoracic_death_res, "Thoracic Cancer Cohort")
+```
+
+## Pediatric Brain Tumor
+
+The pediatric brain tumor cohort includes patients aged 0 to 18 years at their first qualifying brain tumor diagnosis (see [Pediatric Brain Tumor Cohort Metrics](brain_tumor_cohort.qmd)).
+
+```{r death_brain_tumor_table, message=FALSE, warning=FALSE}
+cohort_death_table(brain_death_res, "Pediatric Brain Tumor Cohort")
+```
+
+:::
 
 ### Source Code
 The source code for this page can be found [here](https://github.com/susom/starr-oncology-data-lake-arpah/tree/main/src/deid_nov_2026/external_death_records.qmd), and the SQL queries that support these metrics can be found [here](https://github.com/susom/starr-oncology-data-lake-arpah/tree/main/src/sql_std/omop/ext_death).

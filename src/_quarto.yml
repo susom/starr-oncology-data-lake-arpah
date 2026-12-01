@@ -82,6 +82,10 @@ website:
             contents:
               - text: "Released Datasets"
                 href: aug_2026/released_datasets.qmd
+          - section: "November 2026"
+            contents:
+              - text: "Released Datasets"
+                href: nov_2026/released_datasets.qmd
       - section: "Data Dictionary"
         href: data_dictionary.qmd
         contents:
@@ -160,9 +164,9 @@ website:
         href: data_evolution_overview.qmd
         contents: 
           - text: "PHI Data Coverage Trends"
-            href: aug_2026/data_coverage_trends.qmd
+            href: nov_2026/data_coverage_trends.qmd
           - text: "PHI Scrubbed Data Coverage Trends"
-            href: deid_aug_2026/deid_data_coverage_trends.qmd
+            href: deid_nov_2026/deid_data_coverage_trends.qmd
       - section: "Data Metrics"
         contents:
           - section: "PHI Data Metrics"
@@ -387,6 +391,8 @@ website:
                     href: deid_nov_2026/philips_metrics.qmd
                   - text: "Tumor Board"
                     href: deid_nov_2026/tumor_board_updated.qmd
+                  - text: "Pediatric Brain Tumor Cohort"
+                    href: deid_nov_2026/brain_tumor_cohort.qmd
                   - text: "Whole Slide Imaging"
                     href: deid_nov_2026/whole_slide_imaging.qmd
                   - text: "Genetic Variants"

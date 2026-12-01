@@ -10,3 +10,55 @@ Please note that Philips ISPM (IntelliSpace Precision Medicine) was discontinued
 **Important:** The OMOP variant occurrence table does not currently contain Foundation One tests or certain types of variants detected by STAMP (both of which were previously present in the Philips data). We expect that additional STAMP-detected variant types will be available later this year.
 
 For previous metrics related to Philips ISPM, please refer to the [November 2025 release](../deid_nov_2025/philips_metrics.qmd).
+
+### Pediatric Brain Tumor Cohort
+
+The pediatric brain tumor cohort includes patients aged 0 to 18 years at their first qualifying brain tumor diagnosis (see [Pediatric Brain Tumor Cohort Metrics](brain_tumor_cohort.qmd)). Philips tests are linked to the cohort by `person_id`.
+
+```{r philips_brain_tumor, message=FALSE, warning=FALSE, results='hide'}
+rm(list = ls())
+source("/workspaces/starr-oncology-data-lake-arpah/src/R/all_function.R", encoding = "UTF-8")
+yaml_file_path <- "/workspaces/starr-oncology-data-lake-arpah/src/deid_nov_2026/sql_params.yml"
+library(dplyr)
+library(DT)
+
+ph_brain <- fetch_data_from_sql_file(
+  "/workspaces/starr-oncology-data-lake-arpah/src/sql_std/common/brain_tumor/philips_test_types.sql",
+  yaml_file_path,
+  release = "nov_2026"
+)
+
+ph_brain_cohort_n <- if (nrow(ph_brain) > 0) ph_brain$n_cohort[1] else NA
+ph_brain_any <- ph_brain %>% filter(display_order == 1)
+
+ph_brain_table <- ph_brain %>%
+  mutate(
+    test_type = case_when(
+      test_type == "StanfordStampTest" ~ "Stanford Stamp Test",
+      test_type == "FoundationOneCkbTest" ~ "Foundation One Ckb Test",
+      TRUE ~ test_type
+    ),
+    n_tests = scales::comma(n_tests),
+    n_patients = scales::comma(n_patients),
+    pct_of_cohort = paste0(pct_of_cohort, "%"),
+    min_order_ym = format(min_order_date, "%Y-%m"),
+    max_order_ym = format(max_order_date, "%Y-%m")
+  ) %>%
+  select("Test Type" = test_type,
+         "Tests Ordered" = n_tests,
+         "Unique Patients" = n_patients,
+         "% of Cohort" = pct_of_cohort,
+         "First Order" = min_order_ym,
+         "Last Order" = max_order_ym)
+```
+
+Of the **`r format(ph_brain_cohort_n, big.mark = ",")`** patients in the pediatric brain tumor cohort, **`r format(ph_brain_any$n_patients, big.mark = ",")`** have at least one Philips test (**`r format(ph_brain_any$n_tests, big.mark = ",")`** tests in total).
+
+```{r philips_brain_tumor_table, message=FALSE, warning=FALSE}
+datatable(
+  ph_brain_table,
+  caption = "Pediatric Brain Tumor Cohort: Philips Tests by Test Type",
+  options = list(dom = 't', ordering = FALSE, pageLength = 10),
+  rownames = FALSE
+)
+```
