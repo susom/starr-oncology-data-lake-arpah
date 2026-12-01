@@ -25,10 +25,6 @@ color_palette <- c('#8dd3c7', '#ffffb3', '#bebada', '#fb8072', '#b3de69', '#fcd7
 ```
 ### External Death Source 
 
-::: {.callout-note}
-The external-death metrics shown here use the August 2026 source release because external death records are not available in the November 2026 source configuration.
-:::
-
 **Summary**:
 
 In this release, death data were restructured to separate EHR-confirmed deaths from externally reported deaths. The standard OMOP death table now contains only deaths confirmed within the EHR (Epic), each with a valid, non-null death_date. All externally reported deaths were moved to a new companion table, `_external_death_records`, which stores one row per external death report per person, with the reporting source recorded on each record. 
@@ -49,17 +45,17 @@ Please note that there could be multiple rows in _external_death_records per per
 
 
 ```{r death_source_overlap, message=FALSE, warning=FALSE, results='hide', include=FALSE}
-# External death records only available in aug_2026
+# External death records from the November 2026 release
 death_overlap_res <- fetch_data_from_sql_file(
   "/workspaces/starr-oncology-data-lake-arpah/src/sql_std/omop/ext_death/death_source_overlap.sql",
   yaml_file_path,
-  release = "aug_2026"
+  release = "nov_2026"
 )
 
 death_counts_res <- fetch_data_from_sql_file(
   "/workspaces/starr-oncology-data-lake-arpah/src/sql_std/omop/ext_death/death_source_counts.sql",
   yaml_file_path,
-  release = "aug_2026"
+  release = "nov_2026"
 )
 ```
 
@@ -78,7 +74,7 @@ filter(death_source != "NeuralFrame death") %>%
 
 datatable(
   death_counts_table,
-  caption = "Unique Patient Counts by Death Source (August 2026)",
+  caption = "Unique Patient Counts by Death Source (November 2026)",
   options = list(dom = 't', ordering = FALSE, pageLength = 10),
   rownames = FALSE
 )
@@ -99,7 +95,7 @@ overlap_combos <- death_overlap_res %>%
 
 datatable(
   overlap_combos,
-  caption = "Death Source Overlap Combinations (August 2026)",
+  caption = "Death Source Overlap Combinations (November 2026)",
   options = list(dom = 't', ordering = FALSE, pageLength = 10),
   rownames = FALSE
 )
@@ -124,7 +120,7 @@ plot_ly(
   hoverinfo = "text"
 ) %>%
   layout(
-    title  = "Unique Patients by Death Source (August 2026)",
+    title  = "Unique Patients by Death Source (November 2026)",
     xaxis  = list(title = ""),
     yaxis  = list(title = "Unique Patients", tickformat = ","),
     showlegend = FALSE,
@@ -142,7 +138,7 @@ library(dplyr)
 ext_death_exclusive_res <- fetch_data_from_sql_file(
   "/workspaces/starr-oncology-data-lake-arpah/src/sql_std/omop/ext_death/ext_death_person_exclusive.sql",
   yaml_file_path,
-  release = "aug_2026"
+  release = "nov_2026"
 )
 ```
 
@@ -163,7 +159,7 @@ plot_ly(
   hoverinfo = "text"
 ) %>%
   layout(
-    title  = "Unique Patients by Mutually Exclusive External Death Source August",
+    title  = "Unique Patients by Mutually Exclusive External Death Source (November 2026)",
     xaxis  = list(title = "Unique Pts", tickangle = -30),
     yaxis  = list(title = "", tickformat = ","),
     showlegend = FALSE,
@@ -171,8 +167,60 @@ plot_ly(
   )
 ```
 
+### Death Data by Cohort
 
+The tables show how many patients in each cohort have a death record in the OMOP death table and in each external source. A patient can appear in more than one source, so the source rows do not sum to the combined total.
 
+```{r death_cohort_data, message=FALSE, warning=FALSE, include=FALSE}
+library(dplyr)
+library(DT)
+
+cohort_death_table <- function(res, cohort_label) {
+  tbl <- res %>%
+    mutate(n_unique_patients = scales::comma(n_unique_patients),
+           pct_of_cohort = paste0(pct_of_cohort, "%")) %>%
+    select("Death Source" = death_source,
+           "Unique Patients" = n_unique_patients,
+           "% of Cohort" = pct_of_cohort)
+  datatable(
+    tbl,
+    caption = paste0(cohort_label, ": Unique Patients by Death Source (November 2026)"),
+    options = list(dom = 't', ordering = FALSE, pageLength = 10),
+    rownames = FALSE
+  )
+}
+
+thoracic_death_res <- fetch_data_from_sql_file(
+  "/workspaces/starr-oncology-data-lake-arpah/src/sql_std/omop/ext_death/thoracic_death_source_counts.sql",
+  yaml_file_path,
+  release = "nov_2026"
+)
+brain_death_res <- fetch_data_from_sql_file(
+  "/workspaces/starr-oncology-data-lake-arpah/src/sql_std/omop/ext_death/brain_tumor_death_source_counts.sql",
+  yaml_file_path,
+  release = "nov_2026"
+)
+```
+
+::: {.panel-tabset}
+
+## Thoracic Cancer
+
+Thoracic cancer patients are identified from NeuralFrame diagnoses with a primary site of lung, bronchus, or thymus.
+
+```{r death_thoracic_table, message=FALSE, warning=FALSE}
+cohort_death_table(thoracic_death_res, "Thoracic Cancer Cohort")
+```
+
+## Pediatric Brain Tumor
+
+The pediatric brain tumor cohort includes patients aged 0 to 18 years at their first qualifying brain tumor diagnosis (see [Pediatric Brain Tumor Cohort Metrics](brain_tumor_cohort.qmd)).
+
+```{r death_brain_tumor_table, message=FALSE, warning=FALSE}
+cohort_death_table(brain_death_res, "Pediatric Brain Tumor Cohort")
+```
+
+:::
 
 ### Source Code
 The source code for this page can be found [here](https://github.com/susom/starr-oncology-data-lake-arpah/tree/main/src/nov_2026/external_death_records.qmd), and the SQL queries that support these metrics can be found [here](https://github.com/susom/starr-oncology-data-lake-arpah/tree/main/src/sql_std/omop/ext_death).

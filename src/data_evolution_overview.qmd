@@ -352,7 +352,7 @@ release_summary <- tibble::tribble(
   "November 2025 snapshot; no new data",
   "Updated clinical and registry records; added JAK2 V617F quantitative PCR, Invitae germline, and Empower BRCA results to variant occurrence",
   "No new schema required for the cohort report",
-  "<b>Pediatric Brain Tumor Cohort report</b>"
+  "<b>Pediatric Brain Tumor Cohort</b>"
 )
 
 # Format the table with improved styling
