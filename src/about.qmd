@@ -13,7 +13,9 @@ The clinical applications for non-Epic sources, such as the Radiology DICOMs, th
 
 The Stanford Cancer Registry is a shared system across the hospital ecosystems. The data is managed on a vendor platform, Neuralframe KACI. NeuralFrame sends monthly snapshots of the database to Research Technology. 
 
-The VISTA dataset has ~230K patients. Approximately 12% of the SCR patients have a Tumor Board encounter.  
+As of November 2026, the VISTA Lake has been expanded to include the Pediatric Brain Tumor Cohort (PCx), which includes patients diagnosed with a brain or central nervous system tumor when they were between 0 and 18 years of age. See [PCx: Pediatric Brain Tumor Cohort](#pcx-cohort) below for the cohort definition.
+
+The VISTA dataset has ~240K patients. Approximately 12% of the SCR patients have a Tumor Board encounter.  
 
 ### VISTA Cohort: Patient Inclusion Criteria
 All patients included in VISTA must be present in **STARR-OMOP**, Stanford’s research-standard representation of the electronic health record (EHR), **and** have documented evidence of cancer-related care or review within the Stanford health system, defined by at least one of the following: 
@@ -34,7 +36,7 @@ Stanford’s Cancer Registry (SCR), currently managed by Neuralframe KACI, inclu
 
 *Not all EHR data is allowed for research- for more details, see the [STARR Electronic Health Record documentation](https://starr.stanford.edu/data-types/electronic-health-record).
 
-### PCx: Pediatric Brain Tumor Cohort
+### PCx: Pediatric Brain Tumor Cohort {#pcx-cohort}
 
 The PCx cohort includes VISTA patients who were 0 to 18 years old (inclusive) on the first recorded date of a qualifying brain or central nervous system tumor diagnosis in the oncology OMOP dataset. Qualifying diagnoses include both benign and malignant tumors and are identified using four OMOP concepts and their descendants.
 
@@ -44,6 +46,8 @@ The PCx cohort includes VISTA patients who were 0 to 18 years old (inclusive) on
 | 4239871 | Benign neoplasm of central nervous system | SNOMED |
 | 4247822 | Primary malignant neoplasm of central nervous system | SNOMED |
 | 36558882 | Teratoma, benign of overlapping lesion of brain and central nervous system | ICD-O |
+
+PCx cohort metrics are available starting with the November 2026 release: [Identified](nov_2026/brain_tumor_cohort.qmd) and [De-identified](deid_nov_2026/brain_tumor_cohort.qmd).
 
 ### Data Architecture, Privacy and Security
 
