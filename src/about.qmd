@@ -47,7 +47,7 @@ The PCx cohort includes VISTA patients who were 0 to 18 years old (inclusive) on
 | 4247822 | Primary malignant neoplasm of central nervous system | SNOMED |
 | 36558882 | Teratoma, benign of overlapping lesion of brain and central nervous system | ICD-O |
 
-PCx cohort metrics are available starting with the November 2026 release: [Identified](nov_2026/brain_tumor_cohort.qmd) and [De-identified](deid_nov_2026/brain_tumor_cohort.qmd).
+PCx cohort metrics are available starting with the November 2026 release: [Identified](nov_2026/brain_tumor_cohort.qmd) and [PHI-scrubbed](deid_nov_2026/brain_tumor_cohort.qmd).
 
 ### Data Architecture, Privacy and Security
 
