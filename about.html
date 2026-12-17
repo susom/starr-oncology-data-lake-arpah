@@ -2044,7 +2044,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#vista-cohort-patient-inclusion-criteria" id="toc-vista-cohort-patient-inclusion-criteria" class="nav-link active" data-scroll-target="#vista-cohort-patient-inclusion-criteria">VISTA Cohort: Patient Inclusion Criteria</a></li>
-  <li><a href="#pcx-pediatric-brain-tumor-cohort" id="toc-pcx-pediatric-brain-tumor-cohort" class="nav-link" data-scroll-target="#pcx-pediatric-brain-tumor-cohort">PCx: Pediatric Brain Tumor Cohort</a></li>
+  <li><a href="#pcx-cohort" id="toc-pcx-cohort" class="nav-link" data-scroll-target="#pcx-cohort">PCx: Pediatric Brain Tumor Cohort</a></li>
   <li><a href="#data-architecture-privacy-and-security" id="toc-data-architecture-privacy-and-security" class="nav-link" data-scroll-target="#data-architecture-privacy-and-security">Data Architecture, Privacy and Security</a></li>
   <li><a href="#dataset-overview" id="toc-dataset-overview" class="nav-link" data-scroll-target="#dataset-overview">Dataset Overview</a>
   <ul>
@@ -2091,7 +2091,8 @@ ul.task-list li input[type="checkbox"] {
 <p>The source EHR data is from the three hospital ecosystems, Stanford Health Care and Stanford Children’s Hospital (fka Lucile Packard Children’s Hospital), and Stanford Healthcare Tri-Valley, along with a network of more than a hundred pediatric and adult care clinics affiliated with University HealthCare Alliance and Packard Children’s Health Alliance. The ecosystems use two independent Epic instances for patient care and share their Epic Clarity data with Research Technology. One Clarity instance contains data from Stanford Health Care, Stanford Health Care Tri-Valley (includes pediatric population), and the University Healthcare Alliance. The other Clarity instance contains data from Stanford Children’s Health and the Packard Children’s Health Alliance (the adult population includes mothers).</p>
 <p>The clinical applications for non-Epic sources, such as the Radiology DICOMs, the Whole Slide Imaging data, and the genetic testing results, are shared across the hospital ecosystem i.e., Research Technology needs to process data from one Radiology PACS system to get the DICOMs for the entire cohort.</p>
 <p>The Stanford Cancer Registry is a shared system across the hospital ecosystems. The data is managed on a vendor platform, Neuralframe KACI. NeuralFrame sends monthly snapshots of the database to Research Technology.</p>
-<p>The VISTA dataset has ~230K patients. Approximately 12% of the SCR patients have a Tumor Board encounter.</p>
+<p>As of November 2026, the VISTA Lake has been expanded to include the Pediatric Brain Tumor Cohort (PCx), which includes patients diagnosed with a brain or central nervous system tumor when they were between 0 and 18 years of age. See <a href="#pcx-cohort">PCx: Pediatric Brain Tumor Cohort</a> below for the cohort definition.</p>
+<p>The VISTA dataset has ~240K patients. Approximately 12% of the SCR patients have a Tumor Board encounter.</p>
 <section id="vista-cohort-patient-inclusion-criteria" class="level3">
 <h3 class="anchored" data-anchor-id="vista-cohort-patient-inclusion-criteria">VISTA Cohort: Patient Inclusion Criteria</h3>
 <p>All patients included in VISTA must be present in <strong>STARR-OMOP</strong>, Stanford’s research-standard representation of the electronic health record (EHR), <strong>and</strong> have documented evidence of cancer-related care or review within the Stanford health system, defined by at least one of the following:</p>
@@ -2107,8 +2108,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p>*Not all EHR data is allowed for research- for more details, see the <a href="https://starr.stanford.edu/data-types/electronic-health-record">STARR Electronic Health Record documentation</a>.</p>
 </section>
-<section id="pcx-pediatric-brain-tumor-cohort" class="level3">
-<h3 class="anchored" data-anchor-id="pcx-pediatric-brain-tumor-cohort">PCx: Pediatric Brain Tumor Cohort</h3>
+<section id="pcx-cohort" class="level3">
+<h3 class="anchored" data-anchor-id="pcx-cohort">PCx: Pediatric Brain Tumor Cohort</h3>
 <p>The PCx cohort includes VISTA patients who were 0 to 18 years old (inclusive) on the first recorded date of a qualifying brain or central nervous system tumor diagnosis in the oncology OMOP dataset. Qualifying diagnoses include both benign and malignant tumors and are identified using four OMOP concepts and their descendants.</p>
 <table class="caption-top table">
 <colgroup>
@@ -2146,6 +2147,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 </tbody>
 </table>
+<p>PCx cohort metrics are available starting with the November 2026 release: <a href="./nov_2026/brain_tumor_cohort.html">Identified</a> and <a href="./deid_nov_2026/brain_tumor_cohort.html">PHI-scrubbed</a>.</p>
 </section>
 <section id="data-architecture-privacy-and-security" class="level3">
 <h3 class="anchored" data-anchor-id="data-architecture-privacy-and-security">Data Architecture, Privacy and Security</h3>
@@ -2381,7 +2383,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   }
     var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
     var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp("https:\/\/susom\.github\.io\/starr-oncology-data-lake-arpah\/");
+      var filterRegex = new RegExp('/' + window.location.host + '/');
     var isInternal = (href) => {
         return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
